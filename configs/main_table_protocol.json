@@ -1,0 +1,146 @@
+{
+  "protocol_name": "ProbLLM main-table protocol",
+  "paper_scope": "Matched five-seed MF and LightGCN main-table runs",
+  "seeds": [
+    42,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "shared": {
+    "warmup_k": 5,
+    "top_k": 20,
+    "embedding_dimension": 200,
+    "lightgcn_layers": 2,
+    "l2_decay": 0.0001,
+    "evaluation_batch_size": 512,
+    "history_length": 20,
+    "caga_lambda0": 1.0,
+    "caga_mu2": 1.0,
+    "filter_projection": {
+      "optimizer": "AdamW",
+      "learning_rate": 1e-05,
+      "batch_size": 128,
+      "training_data": "training graph only"
+    },
+    "sft_examples": {
+      "item_side_max": 2000,
+      "user_side_max": 6000,
+      "observed_to_unobserved_ratio": "1:1",
+      "user_side_observed_target_range": [
+        0.6,
+        1.0
+      ],
+      "user_side_unobserved_target_range": [
+        0.0,
+        0.4
+      ]
+    },
+    "lora": {
+      "base_model": "LLaMA-2-7B",
+      "template": "LLaMA-2",
+      "cutoff_length": 1024,
+      "epochs": 2,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "learning_rate": 0.0001,
+      "scheduler": "cosine",
+      "warmup_ratio": 0.1,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    }
+  },
+  "settings": {
+    "citeulike_item": {
+      "dataset": "CiteULike",
+      "cold_object": "item",
+      "filter_source": "llm",
+      "retrieval_query": "cold_item",
+      "candidate_budget": 50,
+      "selection_rule": "Retain every valid pairwise score strictly greater than the validation-selected threshold.",
+      "threshold": 0.002,
+      "score_readout": "normalized next-token logits for labels 0 and 1",
+      "reliability_encoding": "direct bounded pairwise confidence score",
+      "rwft_beta": 1.0,
+      "caga_gamma": 0.01,
+      "caga_target_object": "item",
+      "evaluation_candidate_mode": "group",
+      "warm_checkpoint_epochs": 200,
+      "final_epochs": 100,
+      "final_learning_rate": 5e-05,
+      "final_bpr_batch": 4096,
+      "target_only_update": false
+    },
+    "movielens_item": {
+      "dataset": "ml-1m",
+      "cold_object": "item",
+      "filter_source": "llm",
+      "retrieval_query": "cold_item",
+      "candidate_budget": 20,
+      "selection_rule": "Retain every valid pairwise score strictly greater than the validation-selected threshold.",
+      "threshold": 0.5,
+      "score_readout": "first valid generated value in [0,1]",
+      "reliability_encoding": "direct bounded pairwise confidence score",
+      "rwft_beta": 0.8,
+      "caga_gamma": 0.05,
+      "caga_target_object": "item",
+      "evaluation_candidate_mode": "group",
+      "warm_checkpoint_epochs": 200,
+      "final_epochs": 100,
+      "final_learning_rate": 0.001,
+      "final_bpr_batch": 4096,
+      "target_only_update": true
+    },
+    "movielens_user": {
+      "dataset": "ml-1m",
+      "cold_object": "user",
+      "filter_source": "llm",
+      "retrieval_query": "cold_user",
+      "candidate_budget": 50,
+      "selection_rule": "Retain every valid pairwise score strictly greater than the validation-selected threshold.",
+      "threshold": 0.7,
+      "score_readout": "first valid generated value in [0,1]",
+      "reliability_encoding": "direct bounded pairwise confidence score",
+      "rwft_beta": 0.8,
+      "caga_gamma": 0.3,
+      "caga_target_object": "user",
+      "evaluation_candidate_mode": "full",
+      "warm_checkpoint_epochs": 200,
+      "final_epochs": 100,
+      "final_learning_rate": 0.001,
+      "final_bpr_batch": 4096,
+      "target_only_update": false
+    },
+    "bookcrossing_user": {
+      "dataset": "book-crossing_user",
+      "cold_object": "user",
+      "filter_source": "llm",
+      "retrieval_query": "cold_user",
+      "candidate_budget": 50,
+      "selection_rule": "Retain every valid pairwise score strictly greater than the validation-selected threshold.",
+      "threshold": 0.2,
+      "score_readout": "first valid generated value in [0,1]",
+      "reliability_encoding": "direct bounded pairwise confidence score",
+      "rwft_beta": 0.8,
+      "caga_gamma": 1.0,
+      "caga_target_object": "user",
+      "evaluation_candidate_mode": "full",
+      "warm_checkpoint_epochs": 200,
+      "final_epochs": 100,
+      "final_learning_rate": 0.001,
+      "final_bpr_batch": 4096,
+      "target_only_update": false
+    }
+  }
+}

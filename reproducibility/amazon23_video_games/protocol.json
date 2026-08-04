@@ -1,0 +1,94 @@
+{
+  "dataset": {
+    "source": "McAuley-Lab/Amazon-Reviews-2023",
+    "category": "Video_Games",
+    "metadata_field": "details.Date First Available",
+    "availability_window": ["2023-01-01", "2023-09-30"],
+    "retained_availability_range": ["2023-01-01", "2023-08-16"],
+    "retained_interaction_range": ["2023-08-01", "2023-09-30"],
+    "minimum_rating": 4.0,
+    "minimum_user_interactions": 2,
+    "minimum_item_interactions": 1,
+    "reject_reviews_before_product_availability": true,
+    "users": 740,
+    "items": 653
+  },
+  "split_protocol": {
+    "seeds": [42, 2020, 2021, 2022, 2023],
+    "cold_object": "item",
+    "warmup_k": 5,
+    "target_items": {
+      "strict_cold": 263,
+      "warmup": 120,
+      "warm": 48
+    },
+    "non_target_candidate_items": 222,
+    "candidate_items": {
+      "overall": 653,
+      "strict_cold": 485,
+      "warmup": 342
+    },
+    "training_positive_exclusion": true,
+    "shared_split_within_seed": true,
+    "common_downstream_seed_within_split": true
+  },
+  "text_protocol": {
+    "item_fields": ["title", "categories"],
+    "title_max_characters": 240,
+    "category_max_characters": 160,
+    "history_max_items": 20,
+    "history_max_characters": 3000
+  },
+  "probllm": {
+    "base_model": "meta-llama/Llama-2-7b-hf",
+    "sft_max_examples": 1200,
+    "sft_balanced_labels": true,
+    "sft_leave_one_out_history": true,
+    "sft_negative_universe": "training-visible items",
+    "retrieval": "TF-IDF/SVD mean-user-profile",
+    "retrieval_topk": 50,
+    "score_threshold": 0.484,
+    "rwft_beta": 0.3,
+    "caga_gamma": 0.1,
+    "caga_lambda0": 1.0,
+    "caga_mu2": 1.0,
+    "caga_target_object": "item",
+    "downstream_model": "LightGCN",
+    "downstream_epochs": 120,
+    "selection_metric": "mean validation overall NDCG@20"
+  },
+  "llm_baselines": {
+    "TALLRec": {
+      "upstream_commit": "c1db29ce6501bce32cc8c3e343c4eb14155beeb1",
+      "retrieval": "title TF-IDF mean-history Top-50",
+      "final_score": "first-token p(Yes) from the instruction-tuned LLM"
+    },
+    "Wang-Aug": {
+      "llm": "meta-llama/Llama-2-7b-hf",
+      "sampled_training_users": 0.2,
+      "history_max_items": 20,
+      "pairwise_readout": "position-debiased A/B next-token log odds",
+      "auxiliary_bpr_weight": 1.0,
+      "downstream_model": "LightGCN"
+    },
+    "LLMRec": {
+      "upstream_commit": "169f361408dedc2334b6aac9ff7a8d016cc84230",
+      "shared_candidates_per_target": 20,
+      "positive_edges_per_target_group": 2,
+      "user_profile_rate": 2.8,
+      "item_attribute_rate": 0.005,
+      "triplet_weight": 0.1,
+      "downstream_model": "LightGCN"
+    },
+    "DMRec-M": {
+      "upstream_commit": "58ff3029601c935f1fdfa1f0df85a6c38300f4f1",
+      "decoder": "Mult-VAE/MDDM",
+      "learning_rate": 0.001,
+      "maximum_epochs": 1000,
+      "evaluation_interval": 3,
+      "patience": 20,
+      "dropout": 0.3,
+      "mixing_beta": 0.5
+    }
+  }
+}

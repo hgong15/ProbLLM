@@ -1,0 +1,27 @@
+{
+  "TALLRec": {
+    "paper": "https://arxiv.org/abs/2305.00447",
+    "upstream_repository": "https://github.com/SAI990323/TALLRec",
+    "upstream_revision": "c1db29ce6501bce32cc8c3e343c4eb14155beeb1",
+    "adaptation": "tallrec/score.py",
+    "upstream_training_entry": "finetune_rec.py"
+  },
+  "Wang-Aug": {
+    "paper": "https://arxiv.org/abs/2402.11724",
+    "adaptation_repository": "https://github.com/hgong15/ProbLLM/tree/main/reproducibility/amazon23_video_games/llm_baselines/wang_aug",
+    "adaptation": "wang_aug/score_pairs.py",
+    "downstream_entry": "wang_aug/run_lightgcn.py"
+  },
+  "LLMRec": {
+    "paper": "https://arxiv.org/abs/2311.00423",
+    "upstream_repository": "https://github.com/HKUDS/LLMRec",
+    "upstream_revision": "169f361408dedc2334b6aac9ff7a8d016cc84230",
+    "adaptation": "llmrec/run_lightgcn.py"
+  },
+  "DMRec-M": {
+    "paper": "https://arxiv.org/abs/2504.07363",
+    "upstream_repository": "https://github.com/BlueGhostYi/DMRec",
+    "upstream_revision": "58ff3029601c935f1fdfa1f0df85a6c38300f4f1",
+    "adaptation": "dmrec_m/run.py"
+  }
+}

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Data, results, logs, and model artifacts
+data/*/
+experiments/
+results/
+!reproducibility/amazon23_video_games/results/
+!reproducibility/amazon23_video_games/results/raw_metrics.csv
+!reproducibility/amazon23_video_games/results/reported_summary.json
+logs/
+weight/
+weights/
+checkpoints/
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.bin
+*.safetensors
+*.npz
+*.npy
+*.pkl
+*.jsonl
+*.log
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+torch
+tqdm
+transformers
+accelerate
+peft
+huggingface_hub
+sentencepiece
+pyyaml
